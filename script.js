@@ -4,8 +4,8 @@ document
 
     event.preventDefault();
 
-    const username =
-    document.getElementById("username").value.trim();
+    const email =
+    document.getElementById("email").value.trim();
 
     const password =
     document.getElementById("password").value.trim();
@@ -13,40 +13,82 @@ document
     const message =
     document.getElementById("message");
 
-    if(username === "" || password === ""){
+    const emailPattern =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Empty fields validation
+    if(email === "" || password === ""){
 
         message.style.color = "#ff8080";
 
         message.textContent =
-        "Please enter username and password.";
+        "Please enter email and password.";
 
         return;
     }
 
-    const storedUser = "modeladmin";
-    const storedPass = "Model123";
+    // Email validation
+    if(!emailPattern.test(email)){
 
+        message.style.color = "#ff8080";
+
+        message.textContent =
+        "Invalid email format.";
+
+        return;
+    }
+
+    // Password minimum length
+    if(password.length < 8){
+
+        message.style.color = "#ff8080";
+
+        message.textContent =
+        "Password must be at least 8 characters.";
+
+        return;
+    }
+
+    // Password maximum length
+    if(password.length > 20){
+
+        message.style.color = "#ff8080";
+
+        message.textContent =
+        "Password cannot exceed 20 characters.";
+
+        return;
+    }
+
+    // Stored credentials
+    const validEmail =
+    "admin@modelio.com";
+
+    const validPassword =
+    "Model123";
+
+    // Login validation
     if(
-        username === storedUser &&
-        password === storedPass
+        email === validEmail &&
+        password === validPassword
     ){
 
         message.style.color = "#90ee90";
 
         message.textContent =
         "Login Successful!";
-
     }
     else{
 
         message.style.color = "#ff8080";
 
         message.textContent =
-        "Invalid Username or Password.";
+        "Invalid Email or Password.";
     }
 
 });
 
+// Show Password Feature
 document
 .getElementById("showPass")
 .addEventListener("change", function(){
